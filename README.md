@@ -83,7 +83,15 @@ The following figures are extracted directly from the executed unsupervised note
 | K-Means | Combined | 0.2783 | 1.3297 | 2637.5530 |
 | GMM | Combined | 0.2421 | 5.8708 | 1260.2081 |
 
-Unsupervised results are verified against the published executed notebook. Supervised figures are not currently available in the published notebook; the supervised table records previously reported results and has not been independently rerun. Supervised evaluation uses a stratified 70/30 point-level split; spatial correlation may inflate scores. Independent spatial validation is recommended. Clustering scores are not semantic accuracy.
+Unsupervised results are verified against the published executed notebook. Supervised metrics are verified against the supplied executed notebook outputs (not independently rerun). Supervised evaluation uses a stratified 70/30 point-level split; spatial correlation may inflate scores. Independent spatial validation is recommended. Clustering scores are not semantic accuracy.
+
+## Supervised classification — detailed results
+
+The full cloud contains 1,423,625 points. Of these, 48,573 are labeled: 10,535 sloped roof, 22,342 flat roof and 15,696 tree points. The stratified split contains 34,001 training and 14,572 test points.
+
+[Download supervised evaluation metrics (CSV)](results/supervised_metrics.csv).
+
+Combined geometric features improved both models on the held-out points. XGBoost achieved the highest recorded accuracy (99.99%). These results should not be interpreted as independent spatial generalization.
 
 ## Getting started
 

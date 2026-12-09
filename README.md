@@ -8,15 +8,18 @@ A comparative study of supervised and unsupervised machine learning for urban 3D
 
 | Experiment | Source | Run in Colab |
 |---|---|---|
-| Unsupervised — K-Means & GMM | [Notebook](LiDAR_KMeans_GMM.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/KianaAbbasabadi/LiDAR-Point-Cloud-Classification/blob/main/LiDAR_KMeans_GMM.ipynb) |
-| Supervised — Random Forest & XGBoost | [Notebook](LiDAR_RF_XGBoost.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/KianaAbbasabadi/LiDAR-Point-Cloud-Classification/blob/main/LiDAR_RF_XGBoost.ipynb) |
+| Unsupervised — K-Means & GMM | [Notebook](notebooks/LiDAR_KMeans_GMM.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/KianaAbbasabadi/LiDAR-Point-Cloud-Classification/blob/main/notebooks/LiDAR_KMeans_GMM.ipynb) |
+| Supervised — Random Forest & XGBoost | [Notebook](notebooks/LiDAR_Supervised_RF_XGBoost.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/KianaAbbasabadi/LiDAR-Point-Cloud-Classification/blob/main/notebooks/LiDAR_Supervised_RF_XGBoost.ipynb) |
 
 ## Repository structure
 
 ```text
 LiDAR-Point-Cloud-Classification/
-├── LiDAR_KMeans_GMM.ipynb
-├── LiDAR_RF_XGBoost.ipynb
+├── notebooks/
+│   ├── LiDAR_KMeans_GMM.ipynb
+│   └── LiDAR_Supervised_RF_XGBoost.ipynb
+├── results/
+│   └── figures/  # Original notebook plots
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -39,6 +42,31 @@ flowchart TD
 
 Three classes: sloped roofs, flat roofs and trees. Ground is not modeled separately. Four low-level features (Z, intensity, return number, number of returns) and six geometric features (normal tilt, planarity, linearity, sphericity, normal dispersion, local Z range) are evaluated. Local geometry uses covariance eigendecomposition over 30 nearest neighbors.
 
+## Experimental visualizations
+
+The following figures are extracted directly from the executed unsupervised notebook (1,423,625 points), without rerunning or altering the plots.
+
+### Spatial clustering maps
+
+![Clustering maps](results/figures/clustering_maps.png)
+
+### Model selection
+
+![K-Means elbow and silhouette](results/figures/kmeans_selection.png)
+
+![GMM BIC and AIC](results/figures/gmm_selection.png)
+
+### Cluster populations
+
+![Cluster histogram](results/figures/cluster_histogram.png)
+
+### Local surface normals
+
+| Low-level features | Combined features |
+|---|---|
+| ![K-Means low](results/figures/kmeans_low_normals.png) | ![K-Means combined](results/figures/kmeans_combined_normals.png) |
+| ![GMM low](results/figures/gmm_low_normals.png) | ![GMM combined](results/figures/gmm_combined_normals.png) |
+
 ## Recorded results
 
 | Model | Features | Accuracy | Kappa | Macro F1 |
@@ -55,11 +83,11 @@ Three classes: sloped roofs, flat roofs and trees. Ground is not modeled separat
 | K-Means | Combined | 0.2783 | 1.3297 | 2637.5530 |
 | GMM | Combined | 0.2421 | 5.8708 | 1260.2081 |
 
-Results are from original notebook outputs, not independently rerun. Supervised evaluation uses a stratified 70/30 point-level split; spatial correlation may inflate scores. Independent spatial validation is recommended. Clustering scores are not semantic accuracy.
+Unsupervised results are verified against the published executed notebook. Supervised figures are not currently available in the published notebook; the supervised table records previously reported results and has not been independently rerun. Supervised evaluation uses a stratified 70/30 point-level split; spatial correlation may inflate scores. Independent spatial validation is recommended. Clustering scores are not semantic accuracy.
 
 ## Getting started
 
-Install dependencies with `pip install -r requirements.txt`. The original notebooks are Colab-oriented and expect LAS data in `MyDrive/lidar/`: `Data1.las`, `Slope.las`, `flat.las`, `tree.las`. Raw data is not distributed.
+Install dependencies with `pip install -r requirements.txt`. The notebooks are Colab-oriented; check the input paths in each notebook before running. Required LAS inputs include `Data1.las`, `Slope.las`, `flat.las`, `tree.las`. Raw data is not distributed.
 
 ## Author
 

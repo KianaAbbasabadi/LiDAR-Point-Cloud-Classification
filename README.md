@@ -93,6 +93,40 @@ The full cloud contains 1,423,625 points. Of these, 48,573 are labeled: 10,535 s
 
 Combined geometric features improved both models on the held-out points. XGBoost achieved the highest recorded accuracy (99.99%). These results should not be interpreted as independent spatial generalization.
 
+## Supervised classification visualizations
+
+Original plots extracted from the executed Random Forest and XGBoost notebook.
+
+### Spatial classification maps
+
+![Supervised classification maps](results/figures/classification_maps.png)
+
+### Confusion matrices
+
+![Confusion matrices](results/figures/confusion_matrices.png)
+
+### Feature importance
+
+| Model | Low-level features | Combined features |
+|---|---|---|
+| Random Forest | ![RF low](results/figures/importance_rf_low.png) | ![RF combined](results/figures/importance_rf_combined.png) |
+| XGBoost | ![XGB low](results/figures/importance_xgb_low.png) | ![XGB combined](results/figures/importance_xgb_combined.png) |
+
+### Surface normals
+
+| Model | Low-level features | Combined features |
+|---|---|---|
+| Random Forest | ![RF low normals](results/figures/normals_rf_low.png) | ![RF combined normals](results/figures/normals_rf_combined.png) |
+| XGBoost | ![XGB low normals](results/figures/normals_xgb_low.png) | ![XGB combined normals](results/figures/normals_xgb_combined.png) |
+
+![Normal analysis](results/figures/normals_analysis.png)
+
+### Class distribution and points of interest
+
+![Class histogram](results/figures/class_histogram.png)
+
+![POI map](results/figures/poi_map.png)
+
 ## Getting started
 
 Install dependencies with `pip install -r requirements.txt`. The notebooks are Colab-oriented; check the input paths in each notebook before running. Required LAS inputs include `Data1.las`, `Slope.las`, `flat.las`, `tree.las`. Raw data is not distributed.

@@ -1,0 +1,5 @@
+Model,Features,OverallAcc,Kappa,Precision_macro,Recall_macro,F1_macro
+RandomForest,Low-level,0.9846,0.9758,0.9846,0.9803,0.9824
+XGBoost,Low-level,0.9826,0.9728,0.9798,0.9808,0.9803
+RandomForest,Low+High-level,0.9998,0.9997,0.9997,0.9998,0.9998
+XGBoost,Low+High-level,0.9999,0.9999,0.9999,0.9999,0.9999

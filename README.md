@@ -4,6 +4,24 @@
 
 A comparative study of supervised and unsupervised machine learning for urban 3D LiDAR point clouds.
 
+## Explore the notebooks
+
+| Experiment | Source | Run in Colab |
+|---|---|---|
+| Unsupervised — K-Means & GMM | [Notebook](LiDAR_KMeans_GMM.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/KianaAbbasabadi/LiDAR-Point-Cloud-Classification/blob/main/LiDAR_KMeans_GMM.ipynb) |
+| Supervised — Random Forest & XGBoost | [Notebook](LiDAR_RF_XGBoost.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/KianaAbbasabadi/LiDAR-Point-Cloud-Classification/blob/main/LiDAR_RF_XGBoost.ipynb) |
+
+## Repository structure
+
+```text
+LiDAR-Point-Cloud-Classification/
+├── LiDAR_KMeans_GMM.ipynb
+├── LiDAR_RF_XGBoost.ipynb
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
 ## Methodology
 
 ```mermaid

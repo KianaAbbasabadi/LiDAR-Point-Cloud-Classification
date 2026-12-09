@@ -91,6 +91,6 @@ Install dependencies with `pip install -r requirements.txt`. The notebooks are C
 
 ## Author
 
-**Kiana Abbas Abadi** — Surveying Engineering, K. N. Toosi University of Technology.
+**Kiana AbbasAbadi**
 
 Research interests: GIS, Remote Sensing, GeoAI and Machine Learning.

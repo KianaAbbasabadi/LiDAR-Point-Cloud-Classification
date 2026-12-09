@@ -1,0 +1,50 @@
+# LiDAR Point Cloud Classification
+
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python) ![Colab](https://img.shields.io/badge/Google-Colab-F9AB00?logo=googlecolab) ![GeoAI](https://img.shields.io/badge/GeoAI-Machine%20Learning-238636)
+
+A comparative study of supervised and unsupervised machine learning for urban 3D LiDAR point clouds.
+
+## Methodology
+
+```mermaid
+flowchart TD
+ A[LAS point cloud] --> B[Feature extraction]
+ B --> C[Low-level features]
+ B --> D[Combined geometric features]
+ C --> E[Machine learning]
+ D --> E
+ E --> F[Random Forest and XGBoost]
+ E --> G[K-Means and GMM]
+ F --> H[Holdout evaluation]
+ G --> I[Clustering evaluation]
+```
+
+Three classes: sloped roofs, flat roofs and trees. Ground is not modeled separately. Four low-level features (Z, intensity, return number, number of returns) and six geometric features (normal tilt, planarity, linearity, sphericity, normal dispersion, local Z range) are evaluated. Local geometry uses covariance eigendecomposition over 30 nearest neighbors.
+
+## Recorded results
+
+| Model | Features | Accuracy | Kappa | Macro F1 |
+|---|---|---:|---:|---:|
+| Random Forest | Low-level | 98.46% | 0.9758 | 0.9824 |
+| XGBoost | Low-level | 98.26% | 0.9728 | 0.9803 |
+| Random Forest | Combined | 99.98% | 0.9997 | 0.9998 |
+| XGBoost | Combined | 99.99% | 0.9999 | 0.9999 |
+
+| Clustering model | Features | Silhouette | Davies–Bouldin | Calinski–Harabasz |
+|---|---|---:|---:|---:|
+| K-Means | Low-level | 0.5213 | 0.9133 | 5642.0959 |
+| GMM | Low-level | 0.3855 | 1.1610 | 3744.0990 |
+| K-Means | Combined | 0.2783 | 1.3297 | 2637.5530 |
+| GMM | Combined | 0.2421 | 5.8708 | 1260.2081 |
+
+Results are from original notebook outputs, not independently rerun. Supervised evaluation uses a stratified 70/30 point-level split; spatial correlation may inflate scores. Independent spatial validation is recommended. Clustering scores are not semantic accuracy.
+
+## Getting started
+
+Install dependencies with `pip install -r requirements.txt`. The original notebooks are Colab-oriented and expect LAS data in `MyDrive/lidar/`: `Data1.las`, `Slope.las`, `flat.las`, `tree.las`. Raw data is not distributed.
+
+## Author
+
+**Kiana Abbas Abadi** — Surveying Engineering, K. N. Toosi University of Technology.
+
+Research interests: GIS, Remote Sensing, GeoAI and Machine Learning.

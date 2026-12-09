@@ -1,0 +1,6 @@
+*.las
+*.laz
+*.zip
+results_*/
+.ipynb_checkpoints/
+__pycache__/
